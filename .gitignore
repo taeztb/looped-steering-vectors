@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.egg-info/
+build/
+.venv/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Large artifacts stay on the Modal volume (huginn-alignment-tax), not in git
+*.safetensors
+*.pt
+*.pth
+*.parquet
+*.log
+
+# Results: reports, configs, meta and figures are tracked; raw per-part outputs are not
+experiments/results/**/*.npz
+experiments/results/**/*.jsonl
+experiments/results/**/part-*.json
+experiments/results/**/stage[12]-*.json
+experiments/results/*/extraction.json
+experiments/results/*/first_tokens.json

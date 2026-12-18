@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recurrent-steering"
+version = "0.1.0"
+description = "Does recurrent depth lower the alignment tax of steering? Experiments on Huginn-0125."
+requires-python = ">=3.11,<3.14"
+# Pinned to the versions the parity checks against the official checkpoint were run with.
+dependencies = [
+  "torch==2.7.1",
+  "transformers==4.53.3",
+  "accelerate==1.8.1",
+  "huggingface-hub==0.33.2",
+  "safetensors==0.5.3",
+  "matplotlib==3.10.3",
+  "pyarrow==20.0.0",
+  "numpy<3",
+]
+
+[project.optional-dependencies]
+modal = ["modal"]
+
+[tool.setuptools.packages.find]
+include = ["recurrent_steering*"]
